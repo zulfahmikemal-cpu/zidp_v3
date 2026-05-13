@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="http://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='HD1CLNT120')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZTEST_IDP_V1_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ZTEST_IDP_V1Type" sap:label="Test IDP" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="carrid"/>
+                    <PropertyRef Name="connid"/>
+                    <PropertyRef Name="fldate"/>
+                </Key>
+                <Property Name="carrid" Type="Edm.String" Nullable="false" MaxLength="3" sap:display-format="UpperCase" sap:label="Airline"/>
+                <Property Name="seatsmax_b" Type="Edm.Int32" sap:label="Max. capacity bus."/>
+                <Property Name="seatsocc_b" Type="Edm.Int32" sap:label="Occupied bus."/>
+                <Property Name="seatsmax_f" Type="Edm.Int32" sap:label="Max. capacity 1st"/>
+                <Property Name="seatsocc_f" Type="Edm.Int32" sap:label="Occupied 1st"/>
+                <Property Name="connid" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="NonNegative" sap:label="Connection Number"/>
+                <Property Name="fldate" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:label="Flight Date"/>
+                <Property Name="price" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="currency" sap:label="Airfare"/>
+                <Property Name="currency" Type="Edm.String" MaxLength="5" sap:label="Airline Currency" sap:semantics="currency-code"/>
+                <Property Name="planetype" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Plane Type"/>
+                <Property Name="seatsmax" Type="Edm.Int32" sap:label="Max. capacity econ."/>
+                <Property Name="seatsocc" Type="Edm.Int32" sap:label="Occupied econ."/>
+                <Property Name="paymentsum" Type="Edm.Decimal" Precision="18" Scale="3" sap:unit="currency" sap:label="Booking total"/>
+            </EntityType>
+            <EntityContainer Name="ZTEST_IDP_V1_CDS_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ZTEST_IDP_V1" EntityType="ZTEST_IDP_V1_CDS.ZTEST_IDP_V1Type" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <atom:link rel="self" href="http://sapwdp.sinarmasmining.com:8002/sap/opu/odata/sap/ZTEST_IDP_V1_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://sapwdp.sinarmasmining.com:8002/sap/opu/odata/sap/ZTEST_IDP_V1_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
